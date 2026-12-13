@@ -90,7 +90,7 @@ for i in range(len(q)-1,-1,-1):
 assert np.all(np.diff(fit)>=0) and fit[-1]<35570
 assert all(fit[np.where(q==beat)[0][0]]==round(fps*seconds) for beat,seconds in anchors.items())
 assert np.max(np.abs(fit[(q>=464)&(q<=584)]/fps-time[(q>=464)&(q<=584)]-.737))<.055
-with (folder.parent/"checks"/"MIDI对齐.csv").open("w",encoding="utf-8-sig",newline="") as out:
+with (folder.parent/"checks"/"midi-alignment.csv").open("w",encoding="utf-8-sig",newline="") as out:
     rows=csv.writer(out)
     rows.writerow(["小节","累计四分音符","MIDI秒","录音秒","120fps帧号","音高与力度"])
     for i,ns in enumerate(groups.values()):

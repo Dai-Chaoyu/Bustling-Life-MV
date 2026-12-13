@@ -31,7 +31,7 @@ case $mode in
    ;;
  test)
    clang++ -std=c++17 -Wall -O3 -Wno-c++11-narrowing -I/opt/homebrew/include -L/opt/homebrew/lib -lpng production/src/motion_test.cpp -o production/cache/build/motion_test
-   production/cache/build/motion_test | tee production/checks/动作检查.txt
+   production/cache/build/motion_test | tee production/checks/motion-check.txt
    ;;
  proof)
    size=$1
@@ -46,7 +46,7 @@ case $mode in
      -f rawvideo -pixel_format p010le -video_size 2016x864 -framerate 120 "${tone[@]}" -i pipe:0 -i "$source_audio" \
      -map 0:v -map 1:a -map_metadata -1 -vf 'select=not(mod(n\,2)),setpts=N/60/TB,format=yuv420p,setsar=1' -r 60 \
      -af 'atrim=start_sample=10838400:end_sample=11264800,asetpts=PTS-STARTPTS,aresample=48000' \
-     -c:v libx264 -preset fast -crf 15 -g 120 "${tone[@]}" -c:a aac -b:a 320k -movflags +faststart production/checks/巡逻_动作回放.mp4
+     -c:v libx264 -preset fast -crf 15 -g 120 "${tone[@]}" -c:a aac -b:a 320k -movflags +faststart production/checks/patrol-motion-review.mp4
    ;;
  trial)
    encode_movie 4908 5148 76 "$temp/画质试片_人像.mov"
@@ -65,13 +65,13 @@ case $mode in
  stills)
    dir=production/checks
    ffmpeg -nostdin -v error -xerror -y -hwaccel videotoolbox -ss 114 -i "$film" -an \
-     -vf 'select=eq(n\,92),scale=in_color_matrix=bt709:out_range=pc,format=rgb24' -frames:v 1 -update 1 "$dir/成片_13772.png"
+     -vf 'select=eq(n\,92),scale=in_color_matrix=bt709:out_range=pc,format=rgb24' -frames:v 1 -update 1 "$dir/master-frame-13772.png"
    ffmpeg -nostdin -v error -xerror -y -hwaccel videotoolbox -ss 215 -i "$film" -an \
      -vf 'select=eq(n\,9)+eq(n\,10)+eq(n\,56)+eq(n\,116)+eq(n\,175),scale=1176:504:flags=lanczos:in_color_matrix=bt709:out_range=pc,format=rgb24,tile=1x5:padding=4:margin=4:color=0x0b1524' \
-     -frames:v 1 -update 1 "$dir/成片_起升.png"
+     -frames:v 1 -update 1 "$dir/master-frame-liftoff.png"
    ffmpeg -nostdin -v error -xerror -y -hwaccel videotoolbox -i "$film" -an \
      -vf 'select=eq(n\,1028)+eq(n\,4161)+eq(n\,5228)+eq(n\,7148)+eq(n\,9281)+eq(n\,12346)+eq(n\,12961)+eq(n\,13772)+eq(n\,15040)+eq(n\,15931)+eq(n\,16691)+eq(n\,17610)+eq(n\,18533)+eq(n\,19343)+eq(n\,21411)+eq(n\,26983)+eq(n\,29223)+eq(n\,31823)+eq(n\,32774)+eq(n\,33391)+eq(n\,35080),scale=700:300:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc,format=yuvj444p,tile=3x7:padding=8:margin=8:color=0x101926' \
-     -frames:v 1 -q:v 2 -update 1 "$dir/成片选帧.jpg"
+     -frames:v 1 -q:v 2 -update 1 "$dir/master-frame-grid.jpg"
    ;;
  verify)
    activate_yanhuonao_python

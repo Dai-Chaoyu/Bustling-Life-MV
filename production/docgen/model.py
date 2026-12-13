@@ -48,10 +48,10 @@ def beat(q):
     value=float(q)%4+1
     return f"{value:g}"
 
-midi=read_table(CHECK/"MIDI对齐.csv")[1:]
+midi=read_table(CHECK/"midi-alignment.csv")[1:]
 ons=[int(x[4]) for x in midi]
 assert len(ons)==2134 and ons==sorted(ons)
-source=read_table(CHECK/"分镜表.csv")[1:]
+source=read_table(CHECK/"shots.csv")[1:]
 action=read_table(D/"shot-actions.tsv","\t")
 shots=[]
 assert len(source)==len(action)==len(keyframes)==63

@@ -148,11 +148,11 @@ def run():
     check_frames(file,count,fps,"metal" in sys.argv)
     report("成片 SHA-256    "+digest(file))
     report("各项检查通过。")
-    path = audit/("母版验收.txt" if high else "播放版验收.txt")
+    path = audit/("master-acceptance.txt" if high else "playback-acceptance.txt")
     path.write_text("\n".join(lines)+"\n",encoding="utf-8")
-    if (audit/"母版验收.txt").exists() and (audit/"播放版验收.txt").exists():
-        (audit/"成片验收.txt").write_text("\n".join((audit/name).read_text(encoding="utf-8") for name in
-                              ["母版验收.txt","播放版验收.txt","视频码率档位检查.txt","动作检查.txt"]),encoding="utf-8")
+    if (audit/"master-acceptance.txt").exists() and (audit/"playback-acceptance.txt").exists():
+        (audit/"release-acceptance.txt").write_text("\n".join((audit/name).read_text(encoding="utf-8") for name in
+                              ["master-acceptance.txt","playback-acceptance.txt","bitrate-tier-check.txt","motion-check.txt"]),encoding="utf-8")
 
 
 if __name__ == "__main__":

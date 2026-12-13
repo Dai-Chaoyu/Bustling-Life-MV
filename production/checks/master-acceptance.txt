@@ -1,9 +1,9 @@
 《烟火闹》原声母版验收
 HEVC Main 10，Level 5.2，High tier。视频参数集与序列参数集一致。
-源文件保持原样    烟火闹 Piano Ver. V3.2.0.wav    f063c825379f2cefbe67b8787d4fe7a9561d209183aa31e3ceb26cce3ba9a530
-源文件保持原样    烟火闹 Piano Ver. .mid    c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8
-源文件保持原样    曲目简介.txt    b2e79d3538372ec367d12682e6ca52d28eb949308c8a6a7a0608fcc5984b6c02
-烟火闹_4K120_原声母版.mov  4,344,679,254 字节  296.417260 秒
+源文件保持原样    bustling-life-piano-v3.2.0.wav    f063c825379f2cefbe67b8787d4fe7a9561d209183aa31e3ceb26cce3ba9a530
+源文件保持原样    bustling-life-piano.mid    c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8
+源文件保持原样    track-notes.txt    b2e79d3538372ec367d12682e6ca52d28eb949308c8a6a7a0608fcc5984b6c02
+bustling-life-4k120-master.mov  4,344,679,254 字节  296.417260 秒
 4032 × 1728    每秒 120 帧    21∶9    逐行    BT.709    hevc Main 10    yuv420p10le
 立体声    pcm_f32le    96000 Hz    音频 296.417260417 秒    视频 296.416666667 秒
 检查 35,570 个视频显示时间戳，起点为零，间隔均为 800/96000 秒，没有漏帧或重叠。
