@@ -29,3 +29,7 @@
 /production/docgen/frames/
 /production/docgen/audit/
 /production/docgen/office/
+
+# Python 字节码缓存
+__pycache__/
+*.pyc
