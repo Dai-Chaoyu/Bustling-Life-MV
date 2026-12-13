@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
-cd "$(dirname "$0")/.."
-source production/环境.sh
+cd "$(dirname "$0")/../.."
+source production/scripts/env.sh
 exe=production/cache/build/painter
 source_audio='music/bustling-life-piano-v3.2.0.wav'
 film='releases/烟火闹_4K120_原声母版.mov'
@@ -27,10 +27,10 @@ mode=$1
 shift
 case $mode in
  build)
-   clang++ -std=c++17 -O3 -Wall -Wno-c++11-narrowing -fobjc-arc -I/opt/homebrew/include -L/opt/homebrew/lib -lpng -framework Foundation -framework Metal -framework CoreGraphics -framework CoreText production/render.mm -o "$exe"
+   clang++ -std=c++17 -O3 -Wall -Wno-c++11-narrowing -fobjc-arc -I/opt/homebrew/include -L/opt/homebrew/lib -lpng -framework Foundation -framework Metal -framework CoreGraphics -framework CoreText production/src/render.mm -o "$exe"
    ;;
  test)
-   clang++ -std=c++17 -Wall -O3 -Wno-c++11-narrowing -I/opt/homebrew/include -L/opt/homebrew/lib -lpng production/motion_test.cpp -o production/cache/build/motion_test
+   clang++ -std=c++17 -Wall -O3 -Wno-c++11-narrowing -I/opt/homebrew/include -L/opt/homebrew/lib -lpng production/src/motion_test.cpp -o production/cache/build/motion_test
    production/cache/build/motion_test | tee production/checks/动作检查.txt
    ;;
  proof)
@@ -59,7 +59,7 @@ case $mode in
    fi
    encode_movie 0 35570 76 "$temp/烟火闹_输出中.mov"
    activate_yanhuonao_python
-   python production/tier.py encode
+   python production/scripts/tier.py encode
    mv -n "$temp/烟火闹_输出中.mov" "$film"
    ;;
  stills)
@@ -75,7 +75,7 @@ case $mode in
    ;;
  verify)
    activate_yanhuonao_python
-   python production/verify.py "$1" metal
+   python production/scripts/verify.py "$1" metal
    ;;
  portable)
    if [[ -f "$view" ]]; then

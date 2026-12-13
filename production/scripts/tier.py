@@ -7,11 +7,11 @@ import subprocess as sp
 import sys
 
 base = Path(__file__).resolve().parent
-cache = base/"cache"/"encode"
+cache = base.parent/"cache"/"encode"
 sample = cache/"画质试片_人像.mov"
 test = cache/"试片_HighTier.mov"
-master = base.parent/"releases"/"烟火闹_4K120_原声母版.mov"
-proof = base/"checks"/"视频码率档位检查.txt"
+master = base.parent.parent/"releases"/"烟火闹_4K120_原声母版.mov"
+proof = base.parent/"checks"/"视频码率档位检查.txt"
 
 
 def config(file):
@@ -130,7 +130,7 @@ if __name__=="__main__":
     elif sys.argv[1]=="master":
         assert config(master)[1]==config(sample)[1] and "240 帧" in proof.read_text(encoding="utf-8")
         before=normalized_hash(master,False)
-        assert before in (base/"checks"/"母版验收.txt").read_text(encoding="utf-8")
+        assert before in (base.parent/"checks"/"母版验收.txt").read_text(encoding="utf-8")
         qualify(master)
         assert normalized_hash(master,True)==before
         result=("母版 HEVC Main 10 Level 5.2 高码率档位复核通过。\n"

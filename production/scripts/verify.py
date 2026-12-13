@@ -6,7 +6,7 @@ import subprocess as sp
 import sys
 import numpy as np
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parent.parent.parent
 audit = root/"production"/"checks"
 master = root/"releases"/"烟火闹_4K120_原声母版.mov"
 portable = root/"releases"/"烟火闹_宽屏60帧.mp4"

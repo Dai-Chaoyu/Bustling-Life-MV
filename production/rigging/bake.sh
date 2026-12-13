@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-source production/环境.sh
+source production/scripts/env.sh
 cache="$PWD/production/cache/animation"
 mkdir -p "$cache"/{home,config,data}
 export HOME="$cache/home" CFFIXED_USER_HOME="$cache/home"

@@ -8,7 +8,7 @@ from scipy import signal
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 
 folder = Path(__file__).resolve().parent
-source = folder.parent / "music" / "bustling-life-piano-v3.2.0.wav"
+source = folder.parent.parent / "music" / "bustling-life-piano-v3.2.0.wav"
 with source.open("rb") as wave:
     digest = hashlib.sha256()
     for chunk in iter(lambda: wave.read(1024*1024), b""):
@@ -47,8 +47,8 @@ cue = np.column_stack([energy, accent, glint, bass]).astype("<f4")
 assert frames == 35570 and cue.shape == (frames, 4)
 assert np.isfinite(cue).all() and 0 <= cue.min() and cue.max() <= 1.00001
 assert all(min(abs(strike/120-s)) < .07 for s in [1.14, 13.89, 77.34, 140.80, 200., 213.06, 268.63, 292.33])
-cue.tofile(folder/"cache"/"piano.bin")
-with (folder/"checks"/"起音.csv").open("w", encoding="utf-8-sig", newline="") as out:
+cue.tofile(folder.parent/"cache"/"piano.bin")
+with (folder.parent/"checks"/"起音.csv").open("w", encoding="utf-8-sig", newline="") as out:
     rows = csv.writer(out)
     rows.writerow(["时间（秒）", "帧序号（从零开始）", "起音强度", "低频", "高频"])
     for i in strike:

@@ -8,7 +8,7 @@ from scipy.ndimage import gaussian_filter1d
 import soundfile as sf
 
 folder = Path(__file__).resolve().parent
-path = folder.parent/"music"/"bustling-life-piano.mid"
+path = folder.parent.parent/"music"/"bustling-life-piano.mid"
 assert hashlib.sha256(path.read_bytes()).hexdigest()=="c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8"
 mid = mido.MidiFile(path)
 tempo, tick, t = 500000, 0, 0.
@@ -90,12 +90,12 @@ for i in range(len(q)-1,-1,-1):
 assert np.all(np.diff(fit)>=0) and fit[-1]<35570
 assert all(fit[np.where(q==beat)[0][0]]==round(fps*seconds) for beat,seconds in anchors.items())
 assert np.max(np.abs(fit[(q>=464)&(q<=584)]/fps-time[(q>=464)&(q<=584)]-.737))<.055
-with (folder/"checks"/"MIDI对齐.csv").open("w",encoding="utf-8-sig",newline="") as out:
+with (folder.parent/"checks"/"MIDI对齐.csv").open("w",encoding="utf-8-sig",newline="") as out:
     rows=csv.writer(out)
     rows.writerow(["小节","累计四分音符","MIDI秒","录音秒","120fps帧号","音高与力度"])
     for i,ns in enumerate(groups.values()):
         rows.writerow([int(q[i]//4)+1,f"{q[i]:.5f}",f"{time[i]:.5f}",f"{fit[i]/fps:.5f}",fit[i]," ".join(f"{p}/{v}" for p,v in ns)])
-with (folder/"cache"/"attacks.txt").open("w") as out:
+with (folder.parent/"cache"/"attacks.txt").open("w") as out:
     for i,ns in enumerate(groups.values()):
         print(fit[i],int(round(q[i]*480)),min(p for p,v in ns),max(p for p,v in ns),max(v for p,v in ns),len(ns),file=out)
 for i in np.flatnonzero(q%4==0):

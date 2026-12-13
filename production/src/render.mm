@@ -106,11 +106,11 @@ static void initMetal(){
     metalQueue=[gpu newCommandQueue];
     fprintf(stderr,"Painting %dx%d, %s\n",width,height,gpu.name.UTF8String);
     NSError *err=nil;
-    NSString *src=[NSString stringWithContentsOfFile:@"production/paint.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
-    NSString *header=[NSString stringWithContentsOfFile:@"production/film.h" encoding:NSUTF8StringEncoding error:&err];metalError(err);
+    NSString *src=[NSString stringWithContentsOfFile:@"production/src/paint.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
+    NSString *header=[NSString stringWithContentsOfFile:@"production/src/film.h" encoding:NSUTF8StringEncoding error:&err];metalError(err);
     header=[header stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
     src=[src stringByReplacingOccurrencesOfString:@"#include \"film.h\"" withString:header];
-    NSString *acting=[NSString stringWithContentsOfFile:@"production/expression.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
+    NSString *acting=[NSString stringWithContentsOfFile:@"production/src/expression.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
     src=[src stringByReplacingOccurrencesOfString:@"#include \"expression.metal\"" withString:acting];
     library=[gpu newLibraryWithSource:src options:nil error:&err];
     if(!library)metalError(err);
