@@ -8,7 +8,7 @@ from scipy.ndimage import gaussian_filter1d
 import soundfile as sf
 
 folder = Path(__file__).resolve().parent
-path = folder.parent/"烟火闹 Piano Ver. .mid"
+path = folder.parent/"music"/"bustling-life-piano.mid"
 assert hashlib.sha256(path.read_bytes()).hexdigest()=="c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8"
 mid = mido.MidiFile(path)
 tempo, tick, t = 500000, 0, 0.

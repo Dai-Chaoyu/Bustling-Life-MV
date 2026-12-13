@@ -8,7 +8,7 @@ from scipy import signal
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 
 folder = Path(__file__).resolve().parent
-source = folder.parent / "烟火闹 Piano Ver. V3.2.0.wav"
+source = folder.parent / "music" / "bustling-life-piano-v3.2.0.wav"
 with source.open("rb") as wave:
     digest = hashlib.sha256()
     for chunk in iter(lambda: wave.read(1024*1024), b""):

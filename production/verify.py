@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parent.parent
 audit = root/"production"/"checks"
 master = root/"releases"/"烟火闹_4K120_原声母版.mov"
 portable = root/"releases"/"烟火闹_宽屏60帧.mp4"
-wav = root/"烟火闹 Piano Ver. V3.2.0.wav"
+wav = root/"music"/"bustling-life-piano-v3.2.0.wav"
 ff = ["ffmpeg", "-nostdin", "-v", "error", "-xerror"]
 lines = []
 
@@ -31,8 +31,8 @@ def digest(source):
 def inputs():
     for source, expected in (
         (wav, "f063c825379f2cefbe67b8787d4fe7a9561d209183aa31e3ceb26cce3ba9a530"),
-        (root/"烟火闹 Piano Ver. .mid", "c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8"),
-        (root/"曲目简介.txt", "b2e79d3538372ec367d12682e6ca52d28eb949308c8a6a7a0608fcc5984b6c02"),
+        (root/"music"/"bustling-life-piano.mid", "c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8"),
+        (root/"music"/"track-notes.txt", "b2e79d3538372ec367d12682e6ca52d28eb949308c8a6a7a0608fcc5984b6c02"),
     ):
         assert digest(source) == expected, source
         report(f"源文件保持原样    {source.name}    {expected}")

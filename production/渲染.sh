@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source production/环境.sh
 exe=production/cache/build/painter
-source_audio='烟火闹 Piano Ver. V3.2.0.wav'
+source_audio='music/bustling-life-piano-v3.2.0.wav'
 film='releases/烟火闹_4K120_原声母版.mov'
 view='releases/烟火闹_宽屏60帧.mp4'
 temp=production/cache/encode
