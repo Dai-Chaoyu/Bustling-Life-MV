@@ -8,8 +8,8 @@ import numpy as np
 
 root = Path(__file__).resolve().parent.parent.parent
 audit = root/"production"/"checks"
-master = root/"releases"/"烟火闹_4K120_原声母版.mov"
-portable = root/"releases"/"烟火闹_宽屏60帧.mp4"
+master = root/"releases"/"bustling-life-4k120-master.mov"
+portable = root/"releases"/"bustling-life-widescreen-60fps.mp4"
 wav = root/"music"/"bustling-life-piano-v3.2.0.wav"
 ff = ["ffmpeg", "-nostdin", "-v", "error", "-xerror"]
 lines = []

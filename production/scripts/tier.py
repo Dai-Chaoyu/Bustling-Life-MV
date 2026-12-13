@@ -10,7 +10,7 @@ base = Path(__file__).resolve().parent
 cache = base.parent/"cache"/"encode"
 sample = cache/"画质试片_人像.mov"
 test = cache/"试片_HighTier.mov"
-master = base.parent.parent/"releases"/"烟火闹_4K120_原声母版.mov"
+master = base.parent.parent/"releases"/"bustling-life-4k120-master.mov"
 proof = base.parent/"checks"/"bitrate-tier-check.txt"
 
 

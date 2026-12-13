@@ -4,8 +4,8 @@ cd "$(dirname "$0")/../.."
 source production/scripts/env.sh
 exe=production/cache/build/painter
 source_audio='music/bustling-life-piano-v3.2.0.wav'
-film='releases/烟火闹_4K120_原声母版.mov'
-view='releases/烟火闹_宽屏60帧.mp4'
+film='releases/bustling-life-4k120-master.mov'
+view='releases/bustling-life-widescreen-60fps.mp4'
 temp=production/cache/encode
 tone=(-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709)
 function encode_movie() {
