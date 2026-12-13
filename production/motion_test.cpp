@@ -20,7 +20,7 @@ struct Silhouette {
     array<unsigned char,W*H> coverage{};
     Silhouette(const char *name){
         png_image img{};img.version=PNG_IMAGE_VERSION;
-        string src=string("制作工程/素材/")+name+".png";
+        string src=string("production/assets/")+name+".png";
         assert(png_image_begin_read_from_file(&img,src.c_str()));
         img.format=PNG_FORMAT_RGBA;
         tex.resize(PNG_IMAGE_SIZE(img));texW=img.width;texH=img.height;
@@ -110,7 +110,7 @@ int main(){
         const auto &shot=cuts[i];
         assert(shot.start<cuts[i+1].start);
         png_image img{};img.version=PNG_IMAGE_VERSION;
-        string src=string("制作工程/素材/")+shot.art+".png";
+        string src=string("production/assets/")+shot.art+".png";
         assert(png_image_begin_read_from_file(&img,src.c_str()));
         float aspect=float(img.width)/img.height;png_image_free(&img);
         int end=cuts[i+1].start+ceilf(cuts[i+1].blend*120);

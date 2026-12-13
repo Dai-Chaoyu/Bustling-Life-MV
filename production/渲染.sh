@@ -1,12 +1,12 @@
 #!/bin/zsh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-source 制作工程/环境.sh
-exe=制作工程/缓存/编译/painter
+source production/环境.sh
+exe=production/cache/build/painter
 source_audio='烟火闹 Piano Ver. V3.2.0.wav'
-film='成片/烟火闹_4K120_原声母版.mov'
-view='成片/烟火闹_宽屏60帧.mp4'
-temp=制作工程/缓存/编码
+film='releases/烟火闹_4K120_原声母版.mov'
+view='releases/烟火闹_宽屏60帧.mp4'
+temp=production/cache/encode
 tone=(-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709)
 function encode_movie() {
    local first=$1 last=$2 quality=$3 out=$4
@@ -27,26 +27,26 @@ mode=$1
 shift
 case $mode in
  build)
-   clang++ -std=c++17 -O3 -Wall -Wno-c++11-narrowing -fobjc-arc -I/opt/homebrew/include -L/opt/homebrew/lib -lpng -framework Foundation -framework Metal -framework CoreGraphics -framework CoreText 制作工程/render.mm -o "$exe"
+   clang++ -std=c++17 -O3 -Wall -Wno-c++11-narrowing -fobjc-arc -I/opt/homebrew/include -L/opt/homebrew/lib -lpng -framework Foundation -framework Metal -framework CoreGraphics -framework CoreText production/render.mm -o "$exe"
    ;;
  test)
-   clang++ -std=c++17 -Wall -O3 -Wno-c++11-narrowing -I/opt/homebrew/include -L/opt/homebrew/lib -lpng 制作工程/motion_test.cpp -o 制作工程/缓存/编译/motion_test
-   制作工程/缓存/编译/motion_test | tee 制作工程/检查/动作检查.txt
+   clang++ -std=c++17 -Wall -O3 -Wno-c++11-narrowing -I/opt/homebrew/include -L/opt/homebrew/lib -lpng production/motion_test.cpp -o production/cache/build/motion_test
+   production/cache/build/motion_test | tee production/checks/动作检查.txt
    ;;
  proof)
    size=$1
-   dir=制作工程/缓存/测试/$2
+   dir=production/cache/tests/$2
    shift 2
    mkdir -p "$dir"
    "$exe" proof "$size" "$dir" "$@"
    ;;
  gait)
-   "$exe" proof 2016 制作工程/检查 13772 13683 13953
+   "$exe" proof 2016 production/checks 13772 13683 13953
    "$exe" frames 2016 13548 14081 1 | ffmpeg -nostdin -hide_banner -y -loglevel error -xerror \
      -f rawvideo -pixel_format p010le -video_size 2016x864 -framerate 120 "${tone[@]}" -i pipe:0 -i "$source_audio" \
      -map 0:v -map 1:a -map_metadata -1 -vf 'select=not(mod(n\,2)),setpts=N/60/TB,format=yuv420p,setsar=1' -r 60 \
      -af 'atrim=start_sample=10838400:end_sample=11264800,asetpts=PTS-STARTPTS,aresample=48000' \
-     -c:v libx264 -preset fast -crf 15 -g 120 "${tone[@]}" -c:a aac -b:a 320k -movflags +faststart 制作工程/检查/巡逻_动作回放.mp4
+     -c:v libx264 -preset fast -crf 15 -g 120 "${tone[@]}" -c:a aac -b:a 320k -movflags +faststart production/checks/巡逻_动作回放.mp4
    ;;
  trial)
    encode_movie 4908 5148 76 "$temp/画质试片_人像.mov"
@@ -59,11 +59,11 @@ case $mode in
    fi
    encode_movie 0 35570 76 "$temp/烟火闹_输出中.mov"
    activate_yanhuonao_python
-   python 制作工程/tier.py encode
+   python production/tier.py encode
    mv -n "$temp/烟火闹_输出中.mov" "$film"
    ;;
  stills)
-   dir=制作工程/检查
+   dir=production/checks
    ffmpeg -nostdin -v error -xerror -y -hwaccel videotoolbox -ss 114 -i "$film" -an \
      -vf 'select=eq(n\,92),scale=in_color_matrix=bt709:out_range=pc,format=rgb24' -frames:v 1 -update 1 "$dir/成片_13772.png"
    ffmpeg -nostdin -v error -xerror -y -hwaccel videotoolbox -ss 215 -i "$film" -an \
@@ -75,7 +75,7 @@ case $mode in
    ;;
  verify)
    activate_yanhuonao_python
-   python 制作工程/verify.py "$1" metal
+   python production/verify.py "$1" metal
    ;;
  portable)
    if [[ -f "$view" ]]; then
@@ -86,7 +86,7 @@ case $mode in
      -map 0:v -map 0:a -vf 'select=not(mod(n\,2)),setpts=N/60/TB,scale=2520:1080:flags=lanczos:out_color_matrix=bt709,format=yuv420p,setsar=1' -r 60 \
      -c:v libx264 -preset fast -crf 15.5 -g 120 -profile:v high -level 5.1 "${tone[@]}" \
      -c:a aac -b:a 320k -ar 48000 -video_track_timescale 48000 -movie_timescale 48000 \
-     -movflags +faststart -progress 制作工程/缓存/编码/兼容版进度.txt -metadata title='烟火闹 · Bustling Life' "$temp/烟火闹_兼容输出中.mp4"
+     -movflags +faststart -progress production/cache/encode/兼容版进度.txt -metadata title='烟火闹 · Bustling Life' "$temp/烟火闹_兼容输出中.mp4"
    mv -n "$temp/烟火闹_兼容输出中.mp4" "$view"
    ;;
  *) exit 2 ;;

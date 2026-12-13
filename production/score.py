@@ -47,8 +47,8 @@ cue = np.column_stack([energy, accent, glint, bass]).astype("<f4")
 assert frames == 35570 and cue.shape == (frames, 4)
 assert np.isfinite(cue).all() and 0 <= cue.min() and cue.max() <= 1.00001
 assert all(min(abs(strike/120-s)) < .07 for s in [1.14, 13.89, 77.34, 140.80, 200., 213.06, 268.63, 292.33])
-cue.tofile(folder/"缓存"/"piano.bin")
-with (folder/"检查"/"起音.csv").open("w", encoding="utf-8-sig", newline="") as out:
+cue.tofile(folder/"cache"/"piano.bin")
+with (folder/"checks"/"起音.csv").open("w", encoding="utf-8-sig", newline="") as out:
     rows = csv.writer(out)
     rows.writerow(["时间（秒）", "帧序号（从零开始）", "起音强度", "低频", "高频"])
     for i in strike:

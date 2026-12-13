@@ -7,9 +7,9 @@ import sys
 import numpy as np
 
 root = Path(__file__).resolve().parent.parent
-audit = root/"制作工程"/"检查"
-master = root/"成片"/"烟火闹_4K120_原声母版.mov"
-portable = root/"成片"/"烟火闹_宽屏60帧.mp4"
+audit = root/"production"/"checks"
+master = root/"releases"/"烟火闹_4K120_原声母版.mov"
+portable = root/"releases"/"烟火闹_宽屏60帧.mp4"
 wav = root/"烟火闹 Piano Ver. V3.2.0.wav"
 ff = ["ffmpeg", "-nostdin", "-v", "error", "-xerror"]
 lines = []

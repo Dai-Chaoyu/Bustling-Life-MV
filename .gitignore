@@ -16,8 +16,8 @@
 *.pdf
 
 # 缓存与成片
-/制作工程/缓存/
-/成片/
+/production/cache/
+/releases/
 
 # 原画素材属于源材料
-!制作工程/素材/*.png
+!production/assets/*.png

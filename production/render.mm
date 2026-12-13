@@ -53,7 +53,7 @@ static id<MTLTexture> upload(const void *bytes,int w,int h,bool pyramid=false) {
 static map<string,id<MTLTexture>> art;
 static id<MTLTexture> picture(string name){
     auto it=art.find(name);if(it!=art.end())return it->second;
-    string filename="制作工程/素材/"+name+".png";
+    string filename="production/assets/"+name+".png";
     png_image data{};data.version=PNG_IMAGE_VERSION;
     check(png_image_begin_read_from_file(&data,filename.c_str()),"Missing PNG "+filename);
     data.format=PNG_FORMAT_RGBA;
@@ -106,11 +106,11 @@ static void initMetal(){
     metalQueue=[gpu newCommandQueue];
     fprintf(stderr,"Painting %dx%d, %s\n",width,height,gpu.name.UTF8String);
     NSError *err=nil;
-    NSString *src=[NSString stringWithContentsOfFile:@"制作工程/paint.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
-    NSString *header=[NSString stringWithContentsOfFile:@"制作工程/film.h" encoding:NSUTF8StringEncoding error:&err];metalError(err);
+    NSString *src=[NSString stringWithContentsOfFile:@"production/paint.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
+    NSString *header=[NSString stringWithContentsOfFile:@"production/film.h" encoding:NSUTF8StringEncoding error:&err];metalError(err);
     header=[header stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
     src=[src stringByReplacingOccurrencesOfString:@"#include \"film.h\"" withString:header];
-    NSString *acting=[NSString stringWithContentsOfFile:@"制作工程/expression.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
+    NSString *acting=[NSString stringWithContentsOfFile:@"production/expression.metal" encoding:NSUTF8StringEncoding error:&err];metalError(err);
     src=[src stringByReplacingOccurrencesOfString:@"#include \"expression.metal\"" withString:acting];
     library=[gpu newLibraryWithSource:src options:nil error:&err];
     if(!library)metalError(err);

@@ -1,5 +1,5 @@
 // Opaque paintings on different depth planes give a clean silhouette to a camera move.
-// Pivots and registration marks use the hand-painted model sheets in 素材.
+// Pivots and registration marks use the hand-painted model sheets in production/assets.
 void Stage::paperStage(){
     if(id==Ink){
         // The wrist sets the angle. Split bristles deposit a trail that stays on the table.

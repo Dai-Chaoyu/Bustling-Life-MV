@@ -34,17 +34,17 @@ struct Hit{int f,q,lo,hi,v,n;};
 vector<Hit> keys;
 array<float4,35570> lights{},chords{};
 void readScore(){
-    ifstream bones("制作工程/缓存/动画/walk.bin",ios::binary);
+    ifstream bones("production/cache/animation/walk.bin",ios::binary);
     bones.read(reinterpret_cast<char*>(gait.data()),sizeof(gait));
-    if(!bones||bones.gcount()!=sizeof(gait)||bones.peek()!=EOF)throw runtime_error("Run 骨骼/烘焙.sh");
+    if(!bones||bones.gcount()!=sizeof(gait)||bones.peek()!=EOF)throw runtime_error("Run production/rigging/bake.sh");
     for(int profile=0;profile<3;profile++)for(auto &pose:gait[profile]){
         if(pose[Knee].y<=pose[Ankle].y||pose[Knee].y>=pose[Hip].y)throw runtime_error("Knee continuity failed");
         for(auto p:pose)if(!isfinite(p.x)||!isfinite(p.y))throw runtime_error("Invalid pose");
     }
-    ifstream wave("制作工程/缓存/piano.bin",ios::binary);
+    ifstream wave("production/cache/piano.bin",ios::binary);
     wave.read((char*)lights.data(),sizeof(lights));
     if(!wave||wave.gcount()!=sizeof(lights))throw runtime_error("Missing score.py output");
-    ifstream midi("制作工程/缓存/attacks.txt");
+    ifstream midi("production/cache/attacks.txt");
     Hit hit;
     while(midi>>hit.f>>hit.q>>hit.lo>>hit.hi>>hit.v>>hit.n){
         keys.push_back(hit);
