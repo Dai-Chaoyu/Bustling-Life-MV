@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/name="烟火闹"
+config/name="Bustling Life"
 [debug]
 file_logging/enable_file_logging=false
 [rendering]
