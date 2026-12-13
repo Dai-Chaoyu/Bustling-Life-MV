@@ -21,3 +21,11 @@
 
 # 原画素材属于源材料
 !production/assets/*.png
+
+# 文档生成器的中间产物
+/production/docgen/build/
+/production/docgen/preview/
+/production/docgen/thumbs/
+/production/docgen/frames/
+/production/docgen/audit/
+/production/docgen/office/
