@@ -1,0 +1,10 @@
+Cuts 63 | patrol 533 | child & doctor 959 | runners & mountain 1146
+Patrol largest separate component 0 px. All figures, largest separate component 15 px at 390px height | stance drift 0.000703125 px at 4032x1728
+First ascent 25810 | first bloom 25916
+Side view silhouettes 3572 | largest disconnected component 15px
+Profile 0 runs 506 frames | separate component 0 px
+Profile 1 runs 506 frames | separate component 0 px
+Profile 2 runs 640 frames | separate component 15 px
+Profile 3 runs 640 frames | separate component 15 px
+Profile 4 runs 640 frames | separate component 4 px
+Profile 5 runs 640 frames | separate component 4 px

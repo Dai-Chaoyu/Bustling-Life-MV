@@ -1,0 +1,45 @@
+《烟火闹》原声母版验收
+HEVC Main 10，Level 5.2，High tier。视频参数集与序列参数集一致。
+源文件保持原样    烟火闹 Piano Ver. V3.2.0.wav    f063c825379f2cefbe67b8787d4fe7a9561d209183aa31e3ceb26cce3ba9a530
+源文件保持原样    烟火闹 Piano Ver. .mid    c447137a6c8b1ff21feab1447f35d752b6b44b6b524eedd660d95b942457a7f8
+源文件保持原样    曲目简介.txt    b2e79d3538372ec367d12682e6ca52d28eb949308c8a6a7a0608fcc5984b6c02
+烟火闹_4K120_原声母版.mov  4,344,679,254 字节  296.417260 秒
+4032 × 1728    每秒 120 帧    21∶9    逐行    BT.709    hevc Main 10    yuv420p10le
+立体声    pcm_f32le    96000 Hz    音频 296.417260417 秒    视频 296.416666667 秒
+检查 35,570 个视频显示时间戳，起点为零，间隔均为 800/96000 秒，没有漏帧或重叠。
+母版左右声道与原曲的 28,456,057 对浮点采样完全一致。
+解码 PCM 的 SHA-256    b17da626e91a854da8f1174ded8f3f4d82bc908c75087436dd6bd41923ff71e4
+全片成功解码 35,570 帧。去掉首尾淡入淡出后，逐帧缩小取样的平均亮度范围为 24.56 至 151.66（满值 255），最长完全相同画面为 1 帧。
+江面起升位置此前的最高亮度为 136，03:35.083 升至 244。03:35.967 绽放时，空中区域的平均亮度增加了 152.4。
+成片 SHA-256    28b6ef152278df040270d16b6f3ad521f22250eca467e6880157d6c72f5e6936
+各项检查通过。
+
+《烟火闹》宽屏播放版验收
+烟火闹_宽屏60帧.mp4  761,707,146 字节  296.417271 秒
+2520 × 1080    每秒 60 帧    21∶9    逐行    BT.709    h264 High    yuv420p
+立体声    aac    48000 Hz    音频 296.417270833 秒    视频 296.416666667 秒
+检查 17,785 个视频显示时间戳，起点为零，间隔均为 800/48000 秒，没有漏帧或重叠。
+AAC 全曲解码成功。在十处各取四秒，与原曲等时比较，最低波形相关系数为 0.999974。
+全片成功解码 17,785 帧。去掉首尾淡入淡出后，逐帧缩小取样的平均亮度范围为 24.65 至 151.88（满值 255），最长完全相同画面为 1 帧。
+江面起升位置此前的最高亮度为 134，03:35.083 升至 244。03:35.967 绽放时，空中区域的平均亮度增加了 152.4。
+成片 SHA-256    4a35162968a7168e694588453f6402bcd84ac84d2dbb971d2812aae69e6acbc4
+各项检查通过。
+
+两秒试片共 240 帧，对照文件仅有三个码率档位位元不同。
+修正前后视频和音频解码值相同。
+0,v,SHA256=5b69aba38f7d39de5248c91f50066dba8f6792a47b3bac2b8d41907cb0e07db2
+1,a,SHA256=a35d245fe574bac1a9d46929abc32857db5d4f386d420e56f42cd6693d58c446
+母版 HEVC Main 10 Level 5.2 高码率档位复核通过。
+将三个档位位元还原后，全文件 SHA-256 与修正前完全一致，媒体数据保持原样。
+归一化 SHA-256    705ea30e3c36fab2332afc3ca4d8f5b7e35aef929fe28eb8dfe68802146b1efa
+
+Cuts 63 | patrol 533 | child & doctor 959 | runners & mountain 1146
+Patrol largest separate component 0 px. All figures, largest separate component 15 px at 390px height | stance drift 0.000703125 px at 4032x1728
+First ascent 25810 | first bloom 25916
+Side view silhouettes 3572 | largest disconnected component 15px
+Profile 0 runs 506 frames | separate component 0 px
+Profile 1 runs 506 frames | separate component 0 px
+Profile 2 runs 640 frames | separate component 15 px
+Profile 3 runs 640 frames | separate component 15 px
+Profile 4 runs 640 frames | separate component 4 px
+Profile 5 runs 640 frames | separate component 4 px
