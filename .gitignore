@@ -1,0 +1,23 @@
+# macOS / exFAT 伴生文件
+._*
+.DS_Store
+
+# 生成媒体（原画素材 production/assets 单独放行）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mov
+*.mp4
+*.wav
+*.hvcC
+*.docx
+*.xlsx
+*.pdf
+
+# 缓存与成片
+/制作工程/缓存/
+/成片/
+
+# 原画素材属于源材料
+!制作工程/素材/*.png
