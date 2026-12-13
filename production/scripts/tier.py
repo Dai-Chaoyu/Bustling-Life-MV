@@ -8,8 +8,8 @@ import sys
 
 base = Path(__file__).resolve().parent
 cache = base.parent/"cache"/"encode"
-sample = cache/"画质试片_人像.mov"
-test = cache/"试片_HighTier.mov"
+sample = cache/"quality-trial-portrait.mov"
+test = cache/"trial-hightier.mov"
 master = base.parent.parent/"releases"/"bustling-life-4k120-master.mov"
 proof = base.parent/"checks"/"bitrate-tier-check.txt"
 
@@ -124,7 +124,7 @@ if __name__=="__main__":
         proof.write_text(result,encoding="utf-8")
         print(result)
     elif sys.argv[1]=="encode":
-        rendered=cache/"烟火闹_输出中.mov"
+        rendered=cache/"bustling-life-rendering.mov"
         assert config(rendered)[1]==config(sample)[1] and "240 帧" in proof.read_text(encoding="utf-8")
         qualify(rendered)
     elif sys.argv[1]=="master":

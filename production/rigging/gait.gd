@@ -148,7 +148,7 @@ func run() -> void:
     var file := FileAccess.open(cache+"/walk.bin",FileAccess.WRITE)
     file.store_buffer(out)
     file.close()
-    var summary := FileAccess.open(cache+"/步态检查.txt",FileAccess.WRITE)
+    var summary := FileAccess.open(cache+"/gait-check.txt",FileAccess.WRITE)
     summary.store_string(Engine.get_version_info().string+"\n"+"\n".join(log_lines)+"\n")
     summary.close()
     quit()

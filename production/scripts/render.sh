@@ -49,18 +49,18 @@ case $mode in
      -c:v libx264 -preset fast -crf 15 -g 120 "${tone[@]}" -c:a aac -b:a 320k -movflags +faststart production/checks/patrol-motion-review.mp4
    ;;
  trial)
-   encode_movie 4908 5148 76 "$temp/画质试片_人像.mov"
-   encode_movie 31570 32290 76 "$temp/画质试片_齐放.mov"
+   encode_movie 4908 5148 76 "$temp/quality-trial-portrait.mov"
+   encode_movie 31570 32290 76 "$temp/quality-trial-finale.mov"
    ;;
  master)
    if [[ -f "$film" ]]; then
        ffprobe -v error -show_entries 'stream=codec_name,width,height,avg_frame_rate,nb_frames' -of compact "$film"
        exit 0
    fi
-   encode_movie 0 35570 76 "$temp/烟火闹_输出中.mov"
+   encode_movie 0 35570 76 "$temp/bustling-life-rendering.mov"
    activate_yanhuonao_python
    python production/scripts/tier.py encode
-   mv -n "$temp/烟火闹_输出中.mov" "$film"
+   mv -n "$temp/bustling-life-rendering.mov" "$film"
    ;;
  stills)
    dir=production/checks
@@ -86,8 +86,8 @@ case $mode in
      -map 0:v -map 0:a -vf 'select=not(mod(n\,2)),setpts=N/60/TB,scale=2520:1080:flags=lanczos:out_color_matrix=bt709,format=yuv420p,setsar=1' -r 60 \
      -c:v libx264 -preset fast -crf 15.5 -g 120 -profile:v high -level 5.1 "${tone[@]}" \
      -c:a aac -b:a 320k -ar 48000 -video_track_timescale 48000 -movie_timescale 48000 \
-     -movflags +faststart -progress production/cache/encode/兼容版进度.txt -metadata title='烟火闹 · Bustling Life' "$temp/烟火闹_兼容输出中.mp4"
-   mv -n "$temp/烟火闹_兼容输出中.mp4" "$view"
+     -movflags +faststart -progress production/cache/encode/portable-progress.txt -metadata title='烟火闹 · Bustling Life' "$temp/bustling-life-portable-rendering.mp4"
+   mv -n "$temp/bustling-life-portable-rendering.mp4" "$view"
    ;;
  *) exit 2 ;;
 esac
