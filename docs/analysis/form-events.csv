@@ -1,0 +1,33 @@
+event_id,audio_s,frame,bar,beat,event_type,description,structural_role,time_basis
+E01,1.134,136,1,3.55,first_note,第一个音 C4/D5；片头第一声琴。,全曲起点,Humanize MIDI 首音起奏
+E02,7.111,853,5,1,texture_change,引子十六分音符跑动与高音固定音型，引子力度峰（b6 RMS 0.1961）。,引子内部推进,Humanize MIDI 小节起点
+E03,12.444,1493,8,1,cadence,D–G–C 属–主收束，引入 C 宫。,引子→第一部分,Humanize MIDI 小节起点
+E04,14.222,1707,9,1,section_start,市集主题 a 进入，速度稳定在 135 BPM。,第一部分开始,Humanize MIDI 小节起点
+E05,28.444,3413,17,1,phrase_start,市集答句 a'；低音 C–B–A–G–F–E–D 下行。,第一部分第二乐句,Humanize MIDI 小节起点
+E06,42.667,5120,25,1,phrase_start,市集对比句 b，织体转轻。,第一部分第二乐段,Humanize MIDI 小节起点
+E07,56.889,6827,33,1,texture_change,双手高音区透明和弦，全曲第一次“留白”。,第一部分内部对比,Humanize MIDI 小节起点
+E08,62.222,7467,36,1,texture_change,低音回归，力度突升（RMS 0.1342→0.1849），蓄力推向第二部分。,第一部分→第二部分蓄力,Humanize MIDI 小节起点
+E09,71.111,8533,41,1,section_start,家宴主题 d 进入；旋律放宽、织体加厚。,第二部分开始,Humanize MIDI 小节起点
+E10,85.333,10240,49,1,phrase_start,家宴延续句 d'。,第二部分第二乐句,Humanize MIDI 小节起点
+E11,99.555,11947,57,1,texture_change,家宴留白 e；织体变薄，b61–64 明显安静。,第二部分内部呼吸,Humanize MIDI 小节起点
+E12,113.778,13653,65,1,phrase_start,家宴回升 e'，旋律加装饰。,第二部分收束,Humanize MIDI 小节起点
+E13,128.0,15360,73,1,section_start,连接/换场 x；织体变薄。,第二部分→第三部分,Humanize MIDI 小节起点
+E14,134.309,16117,76,3,cadence,b76 第 3 拍（134.299s）和声转向属准备，b77 落到 C。,连接→守夜,Humanize MIDI 拍位
+E15,135.25,16230,77,1,section_start,守夜主题 c 进入；速度降到 125 BPM，织体稀疏。,第三部分开始,Humanize MIDI 小节起点
+E16,165.97,19916,93,1,texture_change,守夜主题整体高八度重复（+12），内声部加厚。,第三部分八度展开,Humanize MIDI 小节起点
+E17,196.69,23603,109,1,fermata,b109 气口延留（2.392 秒，RMS 0.0174）；全曲最重要的静默呼吸。,第三部分→属准备,Humanize MIDI 小节起点
+E18,199.082,23890,110,1,build_start,渐强第一波；C–Bb–A–G 下行和弦。,属准备开始,Humanize MIDI 小节起点
+E19,207.284,24874,114,1,build_start,渐强第二波；F–E–D7–G7/D，力度与速度快速上升。,属准备加速,Humanize MIDI 小节起点
+E20,214.625,25755,118,1,climax_start,烟花主题 f；C–Am–F–G 四小节循环开始。,第四部分/高潮开始,Humanize MIDI 小节起点
+E21,221.737,26608,122,1,loop_start,烟花循环第 2 遍。,高潮循环,Humanize MIDI 小节起点
+E22,228.848,27462,126,1,loop_start,烟花循环第 3 遍。,高潮峰值区,Humanize MIDI 小节起点
+E23,235.959,28315,130,1,loop_start,烟花循环第 4 遍；b133 的 G（D 宫的 IV）转向 D。,高潮→转调,Humanize MIDI 小节起点
+E24,243.07,29168,134,1,modulation,转 D 宫；低音 D–C#–B–A–G–F#–E 下行，全城渐次亮起。,全曲最大调性事件,Humanize MIDI 小节起点
+E25,257.293,30875,142,1,phrase_start,D 宫下行序列第二遍。,高潮第二段,Humanize MIDI 小节起点
+E26,267.959,32155,148,1,climax_peak,最后一组金柳；单小节 10 ms RMS 峰值 0.3409 为全曲最高。,高潮顶点,Humanize MIDI 小节起点
+E27,269.737,32368,149,1,release,高潮释放，织体开始变薄。,高潮→尾声,Humanize MIDI 小节起点
+E28,271.515,32582,150,1,coda_start,尾声开始；A–D 进行，b151 到 D 主音。,尾声开始,Humanize MIDI 小节起点
+E29,279.59,33551,154,1,phrase_start,尾声第二句；高音区旋律碎片化。,尾声延续,Humanize MIDI 小节起点
+E30,288.479,34617,159,1,fermata,b159 渐慢延长（2.601 秒，92.3 BPM）；全曲第二个长气口。,尾声收束,Humanize MIDI 小节起点
+E31,292.325,35079,160,2.38,final_note,最后一个 D3（292.325s），余响保留至片尾。,全曲终点,Humanize MIDI 末音起奏
+E32,296.417,35570,160,4.0,end_of_audio,余响结束，音频终点。,全曲终点,音频文件终点
