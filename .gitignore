@@ -2,7 +2,7 @@
 ._*
 .DS_Store
 
-# 生成媒体（原画素材 production/assets 单独放行）
+# 生成媒体（原画素材单独放行）
 *.png
 *.jpg
 *.jpeg
@@ -18,9 +18,11 @@
 # 缓存与成片
 /production/cache/
 /releases/
+/archive/v1/releases/
 
 # 原画素材属于源材料
 !production/assets/*.png
+!archive/v1/production/assets/*.png
 
 # 文档生成器的中间产物
 /production/docgen/build/
@@ -29,6 +31,12 @@
 /production/docgen/frames/
 /production/docgen/audit/
 /production/docgen/office/
+/archive/v1/production/docgen/build/
+/archive/v1/production/docgen/preview/
+/archive/v1/production/docgen/thumbs/
+/archive/v1/production/docgen/frames/
+/archive/v1/production/docgen/audit/
+/archive/v1/production/docgen/office/
 
 # Python 字节码缓存
 __pycache__/
